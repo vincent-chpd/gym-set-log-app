@@ -1,10 +1,9 @@
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import HomeScreen from '../components/HomeScreen';
-import HistoryScreen from '../screens/HistoryScreen';
-import Profile from '../screens/Profile';
-import { Home, Dumbbell, User } from 'lucide-react-native';
-
+import HomeScreen from '../screens/HomeScreen';
+import Settings from '../screens/SettingsScreen';
+import { Home, Dumbbell, SettingsIcon } from 'lucide-react-native';
+import LogWorkoutScreen from '../screens/WorkoutScreen';
 
 const Tab = createBottomTabNavigator();
 
@@ -17,7 +16,8 @@ export default function BottomTabs() {
         tabBarStyle: {
           backgroundColor: '#0f172a',
           borderTopColor: '#1e293b',
-          height: 70,
+          height: 80,
+          paddingTop: 6,
         },
         tabBarActiveTintColor: '#22c55e',
         tabBarInactiveTintColor: '#94a3b8',
@@ -27,29 +27,23 @@ export default function BottomTabs() {
         name="Home"
         component={HomeScreen}
         options={{
-          tabBarIcon: ({ color, size }) => (
-            <Home color={color} size={size} />
-          ),
+          tabBarIcon: ({ color, size }) => <Home color={color} size={size} />,
         }}
       />
 
       <Tab.Screen
-        name="History"
-        component={HistoryScreen}
+        name="Workout"
+        component={LogWorkoutScreen}
         options={{
-          tabBarIcon: ({ color, size }) => (
-            <Dumbbell color={color} size={size} />
-          ),
+          tabBarIcon: ({ color, size }) => <Dumbbell color={color} size={size} />,
         }}
       />
 
       <Tab.Screen
-        name="Profile"
-        component={Profile}
+        name="Settings"
+        component={Settings}
         options={{
-          tabBarIcon: ({ color, size }) => (
-            <User color={color} size={size} />
-          ),
+          tabBarIcon: ({ color, size }) => <SettingsIcon color={color} size={size} />,
         }}
       />
     </Tab.Navigator>
